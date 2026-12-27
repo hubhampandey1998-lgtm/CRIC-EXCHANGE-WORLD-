@@ -1,3 +1,4 @@
+
 name: CRIC EXCHANGE WORLD APK
 
 on:
@@ -20,7 +21,7 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: '20'
 
       - name: Setup Java
         uses: actions/setup-java@v5
@@ -39,9 +40,8 @@ jobs:
       - name: Install Capacitor
         run: |
           npm init -y
-          npm install --save-exact @capacitor/core@6.2.1
+          npm install --save-exact @capacitor/core@6.2.1 @capacitor/android@6.2.1
           npm install --save-dev --save-exact @capacitor/cli@6.2.1
-          npm install --save-exact @capacitor/android@6.2.1
 
       - name: Prepare App
         run: |
