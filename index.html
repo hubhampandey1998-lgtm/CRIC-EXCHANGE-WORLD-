@@ -151,6 +151,9 @@ footer{text-align:center;color:#777;font-size:11px;padding:20px}
 <section id="profile" class="page">
  <div class="card">
   <h2>👤 My Profile</h2>
+  <button class="btn" id="adminAccessBtn" style="display:none">
+👑 OPEN OWNER DASHBOARD
+  </button>
   <p class="muted">Account Information</p>
   <input id="profileName" placeholder="Your Name">
   <input id="profileEmail" disabled>
@@ -164,7 +167,11 @@ footer{text-align:center;color:#777;font-size:11px;padding:20px}
   <p class="muted" style="margin-top:8px">Privacy Policy • Terms • Help & Support</p>
  </div>
 </section>
+</section>
 
+</main>
+
+<nav id="navigation"
 </main>
 
 <nav id="navigation" class="hidden">
@@ -209,6 +216,12 @@ const auth = getAuth(appFirebase);
 const db = getFirestore(appFirebase);
 
 let signupMode = false;
+ const ADMIN_EMAIL = "shubhampandey.1998@gmail.com";
+
+function isOwner() {
+  return currentUser &&
+    currentUser.email?.toLowerCase() === ADMIN_EMAIL;
+}
 let currentUser = null;
 let userData = null;
 
@@ -313,6 +326,8 @@ async function loadUser(user){
  $("points").textContent=userData.points||0;
  $("profileName").value=userData.name||"";
  $("profileEmail").value=user.email||"";
+ $("adminAccessBtn").style.display =
+  isOwner() ? "block" : "none";
  showApp();
  loadMatches();
  loadTransactions();
@@ -423,6 +438,97 @@ document.querySelectorAll(".buyBtn").forEach(btn=>{
   alert("Coin purchases are not active yet. A secure payment integration is required.");
  });
 });
+ 
+$("adminAccessBtn").addEventListener("click", () => {
+  if (!isOwner()) return;
+  goPage("admin");
+  loadAdminDashboard();
+});
+
+async function loadAdminDashboard() {
+  if (!isOwner()) return;
+
+  $("adminUsers").textContent = "Loading users...";
+
+  try {
+    const snap = await getDocs(collection(db, "users"));
+    $("adminUsers").innerHTML = "";
+
+    snap.forEach(item => {
+      const d = item.data();
+      const row = document.createElement("div");
+      row.className = "match";
+
+      const info = document.createElement("p");
+      info.textContent =
+        (d.name || "Champion") + " | " + (d.email || "");
+
+      const uid = document.createElement("p");
+      uid.className = "muted";
+      uid.textContent = "UID: " + item.id;
+
+      const coins = document.createElement("p");
+      coins.className = "gold";
+      coins.textContent = "Coins: " + (d.coins || 0);
+
+      row.append(info, uid, coins);
+      $("adminUsers").appendChild(row);
+    });
+  } catch (error) {
+    $("adminUsers").textContent = error.message;
+  }
+}
+
+$("adminAddMatch").addEventListener("click", async () => {
+  if (!isOwner()) return;
+
+  try {
+    await addDoc(collection(db, "matches"), {
+      team1: $("adminTeam1").value.trim(),
+      team2: $("adminTeam2").value.trim(),
+      type: $("adminMatchType").value.trim(),
+      createdAt: serverTimestamp()
+    });
+    $("adminMessage").textContent = "Match added!";
+  } catch (error) {
+    $("adminMessage").textContent = error.message;
+  }
+});
+
+$("adminAddNotice").addEventListener("click", async () => {
+  if (!isOwner()) return;
+
+  try {
+    await addDoc(collection(db, "notifications"), {
+      message: $("adminNotice").value.trim(),
+      createdAt: serverTimestamp()
+    });
+    $("adminMessage").textContent = "Notice published!";
+  } catch (error) {
+    $("adminMessage").textContent = error.message;
+  }
+});
+
+$("adminUpdateCoins").addEventListener("click", async () => {
+  if (!isOwner()) return;
+
+  const uid = $("adminUserId").value.trim();
+  const coins = Number($("adminCoins").value);
+
+  if (!uid || !Number.isSafeInteger(coins) || coins < 0) {
+    $("adminMessage").textContent = "Enter valid UID and coin balance.";
+    return;
+  }
+
+  try {
+    await updateDoc(doc(db, "users", uid), { coins });
+    $("adminMessage").textContent = "Virtual coins updated!";
+    await loadAdminDashboard();
+  } catch (error) {
+    $("adminMessage").textContent = error.message;
+  }
+});
+
 </script>
 </body>
 </html>
