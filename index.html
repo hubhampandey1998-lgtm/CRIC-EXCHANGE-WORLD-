@@ -1,34 +1,426 @@
-<!doctype html>
+
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-  <meta name="theme-color" content="#080b12"><meta name="description" content="CRIC EXCHANGE — Royal Cricket Experience">
-  <title>CRIC EXCHANGE | Royal Edition</title>
-  <link rel="manifest" href="manifest.webmanifest"><link rel="stylesheet" href="styles.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#080808">
+<title>CRIC EXCHANGE WORLD</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--gold:#e5bd62;--bg:#080808;--card:#151515}
+body{background:var(--bg);color:white;font-family:Arial,sans-serif}
+button,input{font:inherit}
+button{cursor:pointer}
+header{padding:16px;display:flex;justify-content:space-between;align-items:center;background:#0c0c0c;border-bottom:1px solid #55401d;position:sticky;top:0;z-index:5}
+.brand{font-size:19px;font-weight:900;color:var(--gold)}
+.brand small{display:block;font-size:9px;letter-spacing:3px}
+.container{max-width:650px;margin:auto;padding:15px}
+.card{background:linear-gradient(145deg,#1c1c1c,#101010);border:1px solid #44351d;border-radius:15px;padding:17px;margin-bottom:14px}
+.hero{padding:23px 17px;border-radius:16px;background:linear-gradient(130deg,#38250b,#090909 70%);border:1px solid #80602b;margin-bottom:16px}
+.hero h1{font-size:26px;color:var(--gold);margin:10px 0}
+h2{font-size:19px;margin-bottom:13px}
+h3{font-size:15px;margin-bottom:9px}
+.gold{color:var(--gold)}
+.muted{color:#999;font-size:12px}
+input{width:100%;padding:14px;margin:7px 0;border-radius:9px;border:1px solid #454545;background:#101010;color:white;outline:none}
+.btn{border:0;border-radius:9px;padding:13px;background:linear-gradient(120deg,#f1d58b,#a87924);color:#080808;font-weight:800;width:100%;margin-top:9px}
+.btn2{background:#222;color:var(--gold);border:1px solid #59451f}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.stat{background:#171717;padding:15px;border-radius:12px;border:1px solid #393027}
+.stat strong{display:block;font-size:22px;color:var(--gold);margin:7px 0}
+.coins{font-size:30px;color:var(--gold);font-weight:900}
+.pill{display:inline-block;background:#30230d;color:var(--gold);padding:6px 10px;border-radius:20px;font-size:11px}
+.page{display:none;padding-bottom:90px}
+.page.active{display:block}
+.match{padding:15px;background:#191919;border-radius:12px;border:1px solid #393027;margin:10px 0}
+.match button{width:48%;margin:5px 1%}
+nav{position:fixed;bottom:0;left:0;right:0;background:#101010;border-top:1px solid #493918;display:flex;justify-content:space-around;padding:10px 2px;z-index:10}
+nav button{background:none;border:0;color:#aaa;font-size:11px;padding:5px}
+nav button.active{color:var(--gold)}
+nav span{display:block;font-size:19px;margin-bottom:3px}
+#message{font-size:12px;color:var(--gold);margin-top:10px;min-height:15px}
+.hidden{display:none!important}
+footer{text-align:center;color:#777;font-size:11px;padding:20px}
+</style>
 </head>
 <body>
-<div class="app-shell">
-  <aside class="sidebar">
-    <a class="brand" href="#"><span class="brand-mark">🏏</span><span><b>CRIC <i>EXCHANGE</i></b><small>ROYAL CRICKET CLUB</small></span></a>
-    <nav id="sideNav">
-      <button class="nav-link active" data-page="home">⌂ <span>Dashboard</span></button>
-      <button class="nav-link" data-page="matches">◉ <span>Live Matches</span></button>
-      <button class="nav-link" data-page="news">▤ <span>Cricket News</span></button>
-      <button class="nav-link" data-page="stats">▥ <span>Stats & Analysis</span></button>
-      <button class="nav-link" data-page="arena">♜ <span>Prediction Arena</span></button>
-      <button class="nav-link" data-page="leaderboard">♛ <span>Leaderboard</span></button>
-      <button class="nav-link" data-page="premium">✦ <span>Premium Club</span></button>
-      <button class="nav-link" data-page="profile">◎ <span>My Profile</span></button>
-    </nav>
-    <div class="sidebar-bottom"><div class="member-card"><span class="crown">♛</span><b>Royal Membership</b><small>Unlock the full experience</small><button data-page="premium" class="gold-btn small">Explore Premium</button></div><small class="muted">© 2026 CRIC EXCHANGE</small></div>
-  </aside>
-  <main class="main">
-    <header class="topbar"><button id="menuBtn" class="icon-btn" aria-label="Menu">☰</button><div class="crumb">ROYAL CLUB <span>/</span> <b id="pageName">DASHBOARD</b></div><div class="top-actions"><span class="coin-pill">🪙 <b id="coinBalance">500</b></span><button id="authOpen" class="outline-btn">Login / Sign up</button><button id="userBtn" class="avatar" hidden>U</button></div></header>
-    <section id="pageContent" class="content"></section>
-    <footer class="footer">CRIC EXCHANGE is an independent cricket information and entertainment platform. No real-money betting or wagering. Match data is demo content until a licensed data provider is connected.</footer>
-  </main>
-</div>
-<div id="toast" class="toast" role="status"></div>
-<div id="authModal" class="modal"><div class="modal-card"><button class="close" data-close="authModal">×</button><div class="eyebrow">WELCOME TO THE CLUB</div><h2 id="authTitle">Your royal entry</h2><p class="muted">Sign in or create your CRIC EXCHANGE account.</p><div class="tabs"><button class="tab active" data-auth="login">Login</button><button class="tab" data-auth="signup">Create account</button></div><form id="authForm"><label>Full name <input id="authName" autocomplete="name" placeholder="Your name" /></label><label>Email address<input id="authEmail" type="email" required autocomplete="email" placeholder="you@example.com"></label><label>Password<input id="authPassword" type="password" required minlength="6" autocomplete="current-password" placeholder="Minimum 6 characters"></label><button class="gold-btn full" type="submit" id="authSubmit">Login securely</button></form><p class="tiny muted">Your account is secured by Firebase Authentication.</p></div></div>
-<script type="module" src="app.js"></script>
-</body></html>
+
+<header>
+ <div class="brand">👑 CRIC EXCHANGE
+  <small>WORLD • ROYAL EDITION</small>
+ </div>
+ <span class="gold">🏏</span>
+</header>
+
+<!-- LOGIN / SIGNUP -->
+<section id="auth" class="container">
+ <div class="hero">
+  <div style="font-size:42px">👑</div>
+  <h1>WELCOME CHAMPION</h1>
+  <p class="muted">Your Royal Cricket Experience Starts Here</p>
+ </div>
+ <div class="card">
+  <h2 id="authTitle">Login Account</h2>
+  <input id="name" class="hidden" placeholder="Full Name">
+  <input id="email" type="email" placeholder="Email Address">
+  <input id="password" type="password" placeholder="Password">
+  <button class="btn" id="authBtn">LOGIN</button>
+  <button class="btn btn2" id="toggleBtn">CREATE NEW ACCOUNT</button>
+  <button class="btn btn2" id="forgotBtn">FORGOT PASSWORD?</button>
+  <p id="message"></p>
+ </div>
+</section>
+
+<!-- MAIN APPLICATION -->
+<main id="app" class="container hidden">
+
+<section id="home" class="page active">
+ <div class="hero">
+  <span class="pill">ROYAL CRICKET CLUB</span>
+  <h1>WELCOME BACK!</h1>
+  <p id="welcome" class="muted">Champion</p>
+  <div style="margin-top:20px">
+   <div class="muted">YOUR COIN BALANCE</div>
+   <div class="coins">🪙 <span id="balance">0</span></div>
+  </div>
+ </div>
+ <div class="grid">
+  <div class="stat">🏏<strong id="matchCount">0</strong><span class="muted">Matches</span></div>
+  <div class="stat">🏆<strong id="points">0</strong><span class="muted">Points</span></div>
+ </div>
+ <div class="card" style="margin-top:15px">
+  <h2>🏏 Cricket Zone</h2>
+  <p class="muted">Explore cricket matches and predictions.</p>
+  <button class="btn" data-go="matches">EXPLORE MATCHES</button>
+ </div>
+ <div class="card">
+  <h2>👑 Royal Membership</h2>
+  <p class="muted">Premium features and exclusive cricket experience.</p>
+  <button class="btn" data-go="wallet">EXPLORE COINS</button>
+ </div>
+ <div class="card">
+  <h3>📢 Advertisement Space</h3>
+  <p class="muted">Advertisement integration can be added after approval.</p>
+ </div>
+</section>
+
+<section id="matches" class="page">
+ <h2>🏏 Cricket Matches</h2>
+ <div class="pill">DEMO FIXTURES</div>
+ <p class="muted" style="margin:10px 0">Sample matches only. Live scores require a cricket data API.</p>
+ <div id="matchList"></div>
+</section>
+
+<section id="wallet" class="page">
+ <div class="card">
+  <h2>🪙 My Royal Wallet</h2>
+  <div class="coins"><span id="walletBalance">0</span> COINS</div>
+  <p class="muted">Virtual entertainment coins</p>
+ </div>
+ <h2>Coin Packages</h2>
+ <div class="card">
+  <h3>🥉 Starter Pack</h3><p class="gold">500 Coins • ₹49</p>
+  <button class="btn buyBtn">PURCHASE SETUP PENDING</button>
+ </div>
+ <div class="card">
+  <h3>🥈 Royal Pack</h3><p class="gold">1,200 Coins • ₹99</p>
+  <button class="btn buyBtn">PURCHASE SETUP PENDING</button>
+ </div>
+ <div class="card">
+  <h3>🥇 Premium Pack</h3><p class="gold">3,000 Coins • ₹249</p>
+  <button class="btn buyBtn">PURCHASE SETUP PENDING</button>
+ </div>
+ <div class="card">
+  <h3>👑 Elite Pack</h3><p class="gold">7,000 Coins • ₹499</p>
+  <button class="btn buyBtn">PURCHASE SETUP PENDING</button>
+ </div>
+ <p class="muted">Packages are display examples. Real purchases are not enabled. Coins cannot be withdrawn or exchanged for cash.</p>
+ <h2 style="margin-top:18px">Transaction History</h2>
+ <div id="transactions" class="card"><p class="muted">No transactions yet.</p></div>
+</section>
+
+<section id="leaderboard" class="page">
+ <h2>🏆 Royal Leaderboard</h2>
+ <div class="card">
+  <p class="muted">Top players by prediction points</p>
+  <div id="leaderList" style="margin-top:15px">Loading...</div>
+ </div>
+</section>
+
+<section id="profile" class="page">
+ <div class="card">
+  <h2>👤 My Profile</h2>
+  <p class="muted">Account Information</p>
+  <input id="profileName" placeholder="Your Name">
+  <input id="profileEmail" disabled>
+  <button class="btn" id="saveProfile">SAVE PROFILE</button>
+  <button class="btn btn2" id="logoutBtn">LOGOUT</button>
+  <p id="profileMessage" class="gold"></p>
+ </div>
+ <div class="card">
+  <h3>⚙️ Account</h3>
+  <p class="muted">CRIC EXCHANGE WORLD • Royal Edition</p>
+  <p class="muted" style="margin-top:8px">Privacy Policy • Terms • Help & Support</p>
+ </div>
+</section>
+
+</main>
+
+<nav id="navigation" class="hidden">
+ <button class="active" data-page="home"><span>🏠</span>Home</button>
+ <button data-page="matches"><span>🏏</span>Matches</button>
+ <button data-page="wallet"><span>🪙</span>Wallet</button>
+ <button data-page="leaderboard"><span>🏆</span>Ranks</button>
+ <button data-page="profile"><span>👤</span>Profile</button>
+</nav>
+
+<footer>CRIC EXCHANGE WORLD © 2026<br>ROYAL EDITION</footer>
+
+<script type="module">
+import { initializeApp } from
+"https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+
+import {
+ getAuth,onAuthStateChanged,createUserWithEmailAndPassword,
+ signInWithEmailAndPassword,sendPasswordResetEmail,signOut
+} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+
+import {
+ getFirestore,doc,setDoc,getDoc,updateDoc,
+ collection,addDoc,query,orderBy,limit,getDocs,serverTimestamp
+} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+/* REPLACE WITH YOUR FIREBASE CONFIG */
+const firebaseConfig = {
+ apiKey: "YOUR_API_KEY",
+ authDomain: "YOUR_PROJECT.firebaseapp.com",
+ projectId: "YOUR_PROJECT_ID",
+ storageBucket: "YOUR_PROJECT.firebasestorage.app",
+ messagingSenderId: "YOUR_MESSAGING_SENDER_ID",
+ appId: "YOUR_APP_ID"
+};
+
+const $ = id => document.getElementById(id);
+const appFirebase = initializeApp(firebaseConfig);
+const auth = getAuth(appFirebase);
+const db = getFirestore(appFirebase);
+
+let signupMode = false;
+let currentUser = null;
+let userData = null;
+
+function message(txt){$("message").textContent=txt}
+function profileMessage(txt){$("profileMessage").textContent=txt}
+
+function showApp(){
+ $("auth").classList.add("hidden");
+ $("app").classList.remove("hidden");
+ $("navigation").classList.remove("hidden");
+}
+
+function showAuth(){
+ $("auth").classList.remove("hidden");
+ $("app").classList.add("hidden");
+ $("navigation").classList.add("hidden");
+}
+
+function goPage(page){
+ document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+ $(page).classList.add("active");
+ document.querySelectorAll("nav button").forEach(b=>{
+  b.classList.toggle("active",b.dataset.page===page);
+ });
+ if(page==="leaderboard")loadLeaderboard();
+ if(page==="matches")loadMatches();
+}
+
+document.querySelectorAll("[data-page]").forEach(btn=>{
+ btn.addEventListener("click",()=>goPage(btn.dataset.page));
+});
+document.querySelectorAll("[data-go]").forEach(btn=>{
+ btn.addEventListener("click",()=>goPage(btn.dataset.go));
+});
+
+$("toggleBtn").addEventListener("click",()=>{
+ signupMode=!signupMode;
+ $("name").classList.toggle("hidden",!signupMode);
+ $("authTitle").textContent=signupMode?"Create Account":"Login Account";
+ $("authBtn").textContent=signupMode?"SIGN UP":"LOGIN";
+ $("toggleBtn").textContent=signupMode?"BACK TO LOGIN":"CREATE NEW ACCOUNT";
+ message("");
+});
+
+$("authBtn").addEventListener("click",async()=>{
+ const email=$("email").value.trim();
+ const password=$("password").value;
+ const name=$("name").value.trim();
+
+ if(!email||!password){message("Enter email and password.");return}
+ if(signupMode&&!name){message("Enter your name.");return}
+ if(password.length<6){message("Password must be at least 6 characters.");return}
+
+ $("authBtn").disabled=true;
+ message("Please wait...");
+
+ try{
+  if(signupMode){
+   const result=await createUserWithEmailAndPassword(auth,email,password);
+   await setDoc(doc(db,"users",result.user.uid),{
+    name,email,coins:0,points:0,role:"user",
+    createdAt:serverTimestamp()
+   });
+  }else{
+   await signInWithEmailAndPassword(auth,email,password);
+  }
+ }catch(error){
+  message(error.message);
+ }finally{
+  $("authBtn").disabled=false;
+ }
+});
+
+$("forgotBtn").addEventListener("click",async()=>{
+ const email=$("email").value.trim();
+ if(!email){message("Enter your email first.");return}
+ try{
+  await sendPasswordResetEmail(auth,email);
+  message("Password reset email sent.");
+ }catch(error){message(error.message)}
+});
+
+async function loadUser(user){
+ currentUser=user;
+ const ref=doc(db,"users",user.uid);
+ let snap=await getDoc(ref);
+
+ if(!snap.exists()){
+  await setDoc(ref,{
+   name:user.displayName||"Champion",
+   email:user.email,
+   coins:0,points:0,role:"user",
+   createdAt:serverTimestamp()
+  });
+  snap=await getDoc(ref);
+ }
+
+ userData=snap.data();
+ $("welcome").textContent="Welcome, "+(userData.name||"Champion");
+ $("balance").textContent=userData.coins||0;
+ $("walletBalance").textContent=userData.coins||0;
+ $("points").textContent=userData.points||0;
+ $("profileName").value=userData.name||"";
+ $("profileEmail").value=user.email||"";
+ showApp();
+ loadMatches();
+ loadTransactions();
+}
+
+onAuthStateChanged(auth,async user=>{
+ if(user){
+  try{await loadUser(user)}
+  catch(error){showAuth();message("Database error: "+error.message)}
+ }else{
+  currentUser=null;
+  userData=null;
+  showAuth();
+ }
+});
+
+const fixtures=[
+ {id:"match1",team1:"India",team2:"Australia",type:"International"},
+ {id:"match2",team1:"England",team2:"South Africa",type:"International"},
+ {id:"match3",team1:"Mumbai",team2:"Chennai",type:"Sample League"}
+];
+
+async function loadMatches(){
+ $("matchCount").textContent=fixtures.length;
+ $("matchList").innerHTML="";
+ for(const match of fixtures){
+  const div=document.createElement("div");
+  div.className="match";
+  div.innerHTML=`
+   <span class="pill">SAMPLE FIXTURE</span>
+   <h3 style="margin-top:12px">${match.team1} vs ${match.team2}</h3>
+   <p class="muted">${match.type}</p>
+   <p style="margin:12px 0;color:#e5bd62">Who will win?</p>
+   <button class="btn btn2" data-choice="${match.team1}">${match.team1}</button>
+   <button class="btn btn2" data-choice="${match.team2}">${match.team2}</button>
+   <p class="muted" style="margin-top:8px">Prediction points only. No betting.</p>
+  `;
+  div.querySelectorAll("[data-choice]").forEach(btn=>{
+   btn.addEventListener("click",()=>savePrediction(match,btn.dataset.choice));
+  });
+  $("matchList").appendChild(div);
+ }
+}
+
+async function savePrediction(match,choice){
+ if(!currentUser)return;
+ try{
+  await addDoc(collection(db,"predictions"),{
+   uid:currentUser.uid,
+   matchId:match.id,
+   match:match.team1+" vs "+match.team2,
+   choice,
+   createdAt:serverTimestamp()
+  });
+  alert("Prediction saved successfully!");
+ }catch(error){alert("Could not save: "+error.message)}
+}
+
+$("saveProfile").addEventListener("click",async()=>{
+ if(!currentUser)return;
+ const name=$("profileName").value.trim();
+ if(!name){profileMessage("Enter your name.");return}
+ try{
+  await updateDoc(doc(db,"users",currentUser.uid),{name});
+  userData.name=name;
+  $("welcome").textContent="Welcome, "+name;
+  profileMessage("Profile updated successfully!");
+ }catch(error){profileMessage(error.message)}
+});
+
+$("logoutBtn").addEventListener("click",async()=>{
+ await signOut(auth);
+});
+
+async function loadLeaderboard(){
+ $("leaderList").textContent="Loading...";
+ try{
+  const q=query(collection(db,"users"),orderBy("points","desc"),limit(20));
+  const snap=await getDocs(q);
+  $("leaderList").innerHTML="";
+  let rank=1;
+  snap.forEach(item=>{
+   const d=item.data();
+   const row=document.createElement("div");
+   row.style.cssText="padding:12px;border-bottom:1px solid #333;display:flex;justify-content:space-between";
+   const left=document.createElement("span");
+   const right=document.createElement("strong");
+   left.textContent=rank+". "+(d.name||"Champion");
+   right.textContent=(d.points||0)+" pts";
+   right.style.color="#e5bd62";
+   row.append(left,right);
+   $("leaderList").appendChild(row);
+   rank++;
+  });
+  if(rank===1)$("leaderList").textContent="No players yet.";
+ }catch(error){
+  $("leaderList").textContent="Leaderboard unavailable. Check Firestore rules.";
+ }
+}
+
+async function loadTransactions(){
+ $("transactions").innerHTML='<p class="muted">No transactions yet.</p>';
+}
+
+/* Payments are not activated in this version. */
+document.querySelectorAll(".buyBtn").forEach(btn=>{
+ btn.addEventListener("click",()=>{
+  alert("Coin purchases are not active yet. A secure payment integration is required.");
+ });
+});
+</script>
+</body>
+</html>
