@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#080b12"><meta name="description" content="CRIC EXCHANGE — Royal Cricket Experience">
+  <title>CRIC EXCHANGE | Royal Edition</title>
+  <link rel="manifest" href="manifest.webmanifest"><link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="app-shell">
+  <aside class="sidebar">
+    <a class="brand" href="#"><span class="brand-mark">🏏</span><span><b>CRIC <i>EXCHANGE</i></b><small>ROYAL CRICKET CLUB</small></span></a>
+    <nav id="sideNav">
+      <button class="nav-link active" data-page="home">⌂ <span>Dashboard</span></button>
+      <button class="nav-link" data-page="matches">◉ <span>Live Matches</span></button>
+      <button class="nav-link" data-page="news">▤ <span>Cricket News</span></button>
+      <button class="nav-link" data-page="stats">▥ <span>Stats & Analysis</span></button>
+      <button class="nav-link" data-page="arena">♜ <span>Prediction Arena</span></button>
+      <button class="nav-link" data-page="leaderboard">♛ <span>Leaderboard</span></button>
+      <button class="nav-link" data-page="premium">✦ <span>Premium Club</span></button>
+      <button class="nav-link" data-page="profile">◎ <span>My Profile</span></button>
+    </nav>
+    <div class="sidebar-bottom"><div class="member-card"><span class="crown">♛</span><b>Royal Membership</b><small>Unlock the full experience</small><button data-page="premium" class="gold-btn small">Explore Premium</button></div><small class="muted">© 2026 CRIC EXCHANGE</small></div>
+  </aside>
+  <main class="main">
+    <header class="topbar"><button id="menuBtn" class="icon-btn" aria-label="Menu">☰</button><div class="crumb">ROYAL CLUB <span>/</span> <b id="pageName">DASHBOARD</b></div><div class="top-actions"><span class="coin-pill">🪙 <b id="coinBalance">500</b></span><button id="authOpen" class="outline-btn">Login / Sign up</button><button id="userBtn" class="avatar" hidden>U</button></div></header>
+    <section id="pageContent" class="content"></section>
+    <footer class="footer">CRIC EXCHANGE is an independent cricket information and entertainment platform. No real-money betting or wagering. Match data is demo content until a licensed data provider is connected.</footer>
+  </main>
+</div>
+<div id="toast" class="toast" role="status"></div>
+<div id="authModal" class="modal"><div class="modal-card"><button class="close" data-close="authModal">×</button><div class="eyebrow">WELCOME TO THE CLUB</div><h2 id="authTitle">Your royal entry</h2><p class="muted">Sign in or create your CRIC EXCHANGE account.</p><div class="tabs"><button class="tab active" data-auth="login">Login</button><button class="tab" data-auth="signup">Create account</button></div><form id="authForm"><label>Full name <input id="authName" autocomplete="name" placeholder="Your name" /></label><label>Email address<input id="authEmail" type="email" required autocomplete="email" placeholder="you@example.com"></label><label>Password<input id="authPassword" type="password" required minlength="6" autocomplete="current-password" placeholder="Minimum 6 characters"></label><button class="gold-btn full" type="submit" id="authSubmit">Login securely</button></form><p class="tiny muted">Your account is secured by Firebase Authentication.</p></div></div>
+<script type="module" src="app.js"></script>
+</body></html>

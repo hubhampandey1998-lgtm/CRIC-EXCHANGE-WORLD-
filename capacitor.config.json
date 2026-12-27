@@ -1,0 +1,6 @@
+{
+  "appId": "com.cricexchange.royal",
+  "appName": "CRIC EXCHANGE",
+  "webDir": "dist",
+  "bundledWebRuntime": false
+}
