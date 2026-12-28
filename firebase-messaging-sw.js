@@ -15,23 +15,38 @@ const messaging = firebase.messaging();
 
 messaging.onBackgroundMessage((payload) => {
   const title = payload.notification?.title || "CRIC EXCHANGE WORLD";
+
   const options = {
     body: payload.notification?.body || "You have a new notification!",
     icon: "/icon.png",
+    badge: "/icon.png",
     data: {
-      url: "/"
+      url: payload.data?.url || "/"
     }
   };
 
-  self.registration.showNotification(title, options);
+  return self.registration.showNotification(title, options);
 });
 
 self.addEventListener("notificationclick", (event) => {
   event.notification.close();
 
+  const url = event.notification.data?.url || "/";
+
   event.waitUntil(
-    clients.openWindow(
-      event.notification.data?.url || "/"
-    )
+    clients.matchAll({
+      type: "window",
+      includeUncontrolled: true
+    }).then((windowClients) => {
+      for (const client of windowClients) {
+        if ("focus" in client) {
+          client.navigate(url);
+          return client.focus();
+        }
+      }
+
+      return clients.openWindow(url);
+    })
   );
 });
+
