@@ -461,6 +461,8 @@ $("adminAdjustCoins").addEventListener("click",async()=>{
     adminMessage("Virtual coin balance adjusted and logged.");await loadAdminDashboard();
   }catch(error){adminMessage("Coin adjustment failed: "+friendlyError(error))}
 });
+<script>
+  const VAPID_PUBLIC_KEY = "BPeMx2c3ASNSk_-8Q0pvLhQnnH0xMyAbNFnttRezaxc1wiWF0UMYusxpSFPeANtDLEL59jPKHM3HLx-4aUWgWrc";
 </script>
 </body>
 </html>
